@@ -1,23 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, Camera, Sparkles, Check, ChevronDown, Leaf, ShieldCheck, Heart, ScanLine, ChartNoAxesCombined, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/nutria/Logo';
+import { useAuth } from '@/lib/auth-context';
+import { pageHead } from '@/lib/meta';
+import food from '@/assets/uzbek-meal.jpg';
+import { t } from '@/i18n/uz';
+export const Route = createFileRoute('/')({head:()=>pageHead('Nutria — Sogʻlom ovqatlanish sari','Ovqatingizni suratga oling. Nutria AI kaloriyalar va makronutrientlarni hisoblaydi. Oʻzbek taomlari, shaxsiy maqsadlar va kunlik kuzatuv.'),component:Landing});
+function Landing(){const {user}=useAuth();const [menu,setMenu]=useState(false);return <div className="landing"><header className="landing-header"><Logo/><nav className={menu?'landing-nav open':'landing-nav'}><a href="#qanday">Qanday ishlaydi?</a><a href="#rejalar">Rejalar</a><a href="#savollar">Savollar</a></nav><div className="header-actions"><Button variant="ghost" asChild><Link to={user?'/today':'/auth'}>{user?'Kundaligim':'Kirish'}</Link></Button><Button asChild><Link to={user?'/today':'/auth'}>{user?'Davom etish':'Bepul boshlash'}<ArrowRight/></Link></Button><Button variant="ghost" size="icon" className="menu-button" aria-label="Menyu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</Button></div></header>
+<section className="landing-hero"><img src={food} width={1536} height={1024} alt="Palov, somsa va yangi sabzavotli oʻzbek dasturxoni" className="hero-photo" fetchPriority="high"/><div className="hero-content"><span className="hero-eyebrow"><span className="status-dot"/> SOGʻLOM ODATLAR SHU YERDAN BOSHLANADI</span><h1>Nutria<span className="brand-period">.</span></h1><h2>Har bir ovqatingizni<br/>nazorat qiling.<br/><span>Maqsadingizga erishing.</span></h2><p>Sevimli taomlaringizdan voz kechmang.<br className="desktop-break"/> Suratga oling — kaloriyalarni AI hisoblasin.</p><Button size="lg" asChild><Link to={user?'/today':'/auth'}>Boshlash<ArrowRight/></Link></Button><div className="hero-reassurance"><ShieldCheck size={16}/> Bepul boshlang <span>·</span> Karta talab qilinmaydi</div></div><div className="food-label"><span className="scan-icon"><ScanLine size={24}/></span><div><strong>Oʻzbek palovi</strong><p>1 porsiya · 350 g</p></div><div className="food-label-kcal"><strong>520</strong><span>kkal</span></div><span className="food-check"><Check size={17}/></span></div><span className="hero-caption"><Sparkles size={14}/> Oʻzbek taomlarini taniydigan AI</span></section>
+<div className="trust-band"><span><Leaf/>Oʻzbek taomlariga mos</span><span><Sparkles/>AI bilan oson hisoblash</span><span><ShieldCheck/>Maʼlumotlaringiz faqat sizniki</span></div>
+<section id="qanday" className="steps-section section-inner"><div className="section-heading"><span className="eyebrow">ODDIY. TEZ. SIZ UCHUN.</span><h2>Bir suratdan — sogʻlom odatgacha.</h2><p>Kaloriya sanash murakkab boʻlishi shart emas.</p></div><div className="steps-grid">{[{icon:Camera,title:'Ovqatni yuboring',text:'Suratga oling yoki nima yeganingizni yozing.',n:'01'},{icon:Sparkles,title:'AI tahlil qiladi',text:'Kaloriya, oqsil, yogʻ va uglevodlar — bir zumda.',n:'02'},{icon:ChartNoAxesCombined,title:'Natijani koʻring',text:'Kundaligingizni toʻldiring va maqsad sari boring.',n:'03'}].map(step=><article className="step-item" key={step.n}><div className="step-top"><span className="step-icon"><step.icon size={25}/></span><span className="step-number">{step.n}</span></div><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></section>
+<section className="local-section"><div className="section-inner local-inner"><div><span className="eyebrow">OʻZIMIZNING TAOMLAR. OʻZIMIZNING ODATLAR.</span><h2>Palov ham, somsa ham.<br/>Hammasi hisobda.</h2><p>Nutria oʻzbek va Markaziy Osiyo taomlarini tushunadi.<br/>Siz uchun tanish ovqatlar, sizga mos maqsadlar.</p></div><div className="dish-tags">{['Palov','Somsa','Lagʻmon','Manti','Shashlik','Norin'].map(dish=><span key={dish}>{dish}</span>)}</div></div></section>
+<section id="rejalar" className="pricing-section section-inner"><div className="section-heading"><span className="eyebrow">MAQSADINGIZGA MOS REJA</span><h2>Kichik qadam. Katta oʻzgarish.</h2><p>Avval bepul sinab koʻring. Istasangiz, koʻproq imkoniyat oling.</p></div><div className="pricing-grid"><article className="price-card"><span className="plan-label"><Leaf size={20}/>Bepul</span><h3>0 <span>soʻm / doim</span></h3><p>Sogʻlom odatlar uchun ilk qadam.</p><ul><li><Check/>Kuniga 3 ta AI tahlil</li><li><Check/>Kaloriya va makrolar hisobi</li><li><Check/>Shaxsiy kunlik maqsad</li><li><Check/>7 va 30 kunlik tarix</li></ul><Button variant="outline" size="lg" asChild><Link to={user?'/today':'/auth'}>Bepul boshlash<ArrowRight/></Link></Button></article><article className="price-card premium-card"><span className="popular-tag">KOʻPROQ IMKONIYAT</span><span className="plan-label"><Sparkles size={20}/>Premium</span><h3>19 999 <span>soʻm / oy</span></h3><p>Har bir ovqatingizga yanada koʻproq eʼtibor.</p><ul><li><Check/>Kuniga 10 ta AI tahlil</li><li><Check/>Bepul rejadagi barcha imkoniyatlar</li><li><Check/>Surat va matn orqali tahlil</li><li><Check/>Maqsadingizni erkin oʻzgartirish</li></ul><Button variant="lime" size="lg" asChild><Link to={user?'/profile':'/auth'}>Premiumga oʻtish<ArrowRight/></Link></Button><small>Avtomatik toʻlov yoʻq. Biz bilan bogʻlaning.</small></article></div></section>
+<section id="savollar" className="faq-section section-inner"><div className="section-heading"><span className="eyebrow">SAVOLLARINGIZ BORMI?</span><h2>Bilish yaxshi boʻlgan narsalar.</h2></div><div className="faq-list">{[['Natijalar qanchalik aniq?','AI taom va porsiyani taxmin qiladi. Natija taxminiy. Saqlashdan oldin porsiya va raqamlarni oʻzgartirishingiz mumkin. Nutria tibbiy maslahat oʻrnini bosmaydi.'],['Oʻzbek taomlarini ham taniydimi?','Ha. Palov, somsa, lagʻmon, manti, shurpa, shashlik, non, norin va boshqa tanish taomlarni tahlil qiladi.'],['Nutria bepulmi?','Bepul rejada kuniga 3 ta AI tahlil bor. Premium — oyiga 19 999 soʻm va kuniga 10 ta tahlil.'],['Telefonimga oʻrnatsam boʻladimi?','Ha. Brauzeringizdagi bosh ekranga qoʻshish orqali Nutriani ilova kabi ochishingiz mumkin. Tahlil va saqlash uchun internet kerak.'],['Maʼlumotlarim xavfsizmi?','Ovqatlar, suratlar va shaxsiy maʼlumotlarni faqat siz koʻrasiz. Tahlil uchun yuborilgan surat AI xizmatida qayta ishlanadi.']].map(([q,a])=><details key={q}><summary>{q}<ChevronDown size={18}/></summary><p>{a}</p></details>)}</div></section>
+<section className="closing-section"><span className="closing-leaf"><Leaf size={30}/></span><h2>Bugungi kichik qadam —<br/>ertangi sogʻlom siz.</h2><Button variant="lime" size="lg" asChild><Link to={user?'/today':'/auth'}>Hozir boshlash<ArrowRight/></Link></Button></section><footer className="landing-footer section-inner"><Logo/><span>© {new Date().getFullYear()} Nutria</span><p>Oʻzbekistonda, mehr bilan <Heart size={14}/></p></footer></div>}

@@ -1,0 +1,2 @@
+import { Link } from '@tanstack/react-router';
+export function Logo({compact=false}:{compact?:boolean}) {return <Link to="/" className="brand" aria-label="Nutria bosh sahifa"><span className="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 27C8 14 18 9 30 10c1 12-6 21-17 19l-3-2Z" fill="currentColor"/><path d="m12 28 13-13" className="leaf-vein"/><circle cx="30" cy="29" r="3.5" className="leaf-dot"/></svg></span>{!compact&&<span>Nutria<span className="brand-period">.</span></span>}</Link>}

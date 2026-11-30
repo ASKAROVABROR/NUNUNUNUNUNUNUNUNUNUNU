@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep localized interface strings behind the `src/i18n` boundary so another locale can be added without changing nutrition logic.
+- Use authenticated TanStack server functions for tracker data and AI calls; this keeps private records and model credentials out of public loaders.
+- Enforce daily analysis quotas atomically in PostgreSQL using Asia/Tashkent dates; client counters are display-only and cannot authorize usage.
+- Keep plan fields excluded from owner update grants; manual plan changes are privileged operations in Lovable Cloud, with payment integration deferred.
+- Keep installation manifest-only without an app-shell service worker; this supports phone home screens without stale preview caches.
