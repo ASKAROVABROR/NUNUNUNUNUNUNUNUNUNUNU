@@ -19,3 +19,7 @@ export function aggregateDays(meals: {created_at: string; kcal: number}[], count
     return { day: key, label: String(Number(key.slice(-2))), kcal: meals.filter(m => dayKey(m.created_at) === key).reduce((sum,m) => sum + Number(m.kcal),0) };
   });
 }
+const months=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const weekdays=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'];
+/** Uzbek date labels without relying on browser locale data. */
+export function uzDate(key=dayKey(),weekday=false){const [y,m,d]=key.split('-').map(Number);const w=weekdays[new Date(Date.UTC(y,m-1,d)).getUTCDay()];return `${weekday?w+', ':''}${d}-${months[m-1]}`;}

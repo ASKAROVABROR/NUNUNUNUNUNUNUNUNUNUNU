@@ -1,9 +1,9 @@
 # Nutria MVP
-- [ ] Uzbek landing page and design system
-- [ ] Email auth and goal onboarding
-- [ ] Secure photo/text AI analysis with daily limits
-- [ ] Today meals, editing and deletion
-- [ ] 7/30-day history and profile
-- [ ] Premium contact requests and protected plans
-- [ ] Phone installation metadata
-- [ ] Tests and end-to-end checks
+- [x] Uzbek landing page and design system
+- [x] Email auth and goal onboarding
+- [x] Secure photo/text AI analysis with daily limits
+- [x] Today meals, editing and deletion
+- [x] 7/30-day history and profile
+- [x] Premium contact requests and protected plans
+- [x] Phone installation metadata
+- [x] Tests and end-to-end checks
