@@ -96,6 +96,8 @@ export type Database = {
           created_at: string
           id: string
           message: string
+          reviewed_at: string | null
+          status: string
           user_id: string
         }
         Insert: {
@@ -103,6 +105,8 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string
+          reviewed_at?: string | null
+          status?: string
           user_id: string
         }
         Update: {
@@ -110,6 +114,8 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string
+          reviewed_at?: string | null
+          status?: string
           user_id?: string
         }
         Relationships: [
@@ -166,7 +172,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_premium_request: {
+        Args: { _request_id: string }
+        Returns: undefined
+      }
       consume_analysis: { Args: never; Returns: number }
+      refund_analysis: { Args: { _user_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

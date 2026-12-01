@@ -7,3 +7,5 @@
 - [x] Premium contact requests and protected plans
 - [x] Phone installation metadata
 - [x] Tests and end-to-end checks
+- [x] Refund daily usage when AI analysis fails
+- [x] Add PIN-protected /admin premium approvals

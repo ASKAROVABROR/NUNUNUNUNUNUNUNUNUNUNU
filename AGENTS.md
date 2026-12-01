@@ -32,6 +32,7 @@ use the editor.
 ## Application architecture
 - Keep localized interface strings behind the `src/i18n` boundary so another locale can be added without changing nutrition logic.
 - Use authenticated TanStack server functions for tracker data and AI calls; this keeps private records and model credentials out of public loaders.
-- Enforce daily analysis quotas atomically in PostgreSQL using Asia/Tashkent dates; client counters are display-only and cannot authorize usage.
+- Enforce daily analysis quotas atomically in PostgreSQL using Asia/Tashkent dates; refund failed AI calls only through a service-only database function so clients cannot mint attempts.
 - Keep plan fields excluded from owner update grants; manual plan changes are privileged operations in Lovable Cloud, with payment integration deferred.
+- Keep the /admin PIN and encrypted session in server-only secrets, and revalidate the session before every privileged read or approval so client state cannot grant admin access.
 - Keep installation manifest-only without an app-shell service worker; this supports phone home screens without stale preview caches.
