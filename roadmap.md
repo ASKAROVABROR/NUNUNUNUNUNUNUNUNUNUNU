@@ -9,3 +9,5 @@
 - [x] Tests and end-to-end checks
 - [x] Refund daily usage when AI analysis fails
 - [x] Add PIN-protected /admin premium approvals
+- [x] Reproduce and fix admin PIN sign-in in the preview
+- [x] Run a fresh-user end-to-end check of tracker features and admin approval

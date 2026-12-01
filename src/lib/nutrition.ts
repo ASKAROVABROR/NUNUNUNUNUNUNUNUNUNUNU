@@ -23,3 +23,9 @@ const months=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sen
 const weekdays=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'];
 /** Uzbek date labels without relying on browser locale data. */
 export function uzDate(key=dayKey(),weekday=false){const [y=1970,m=1,d=1]=key.split('-').map(Number);const w=weekdays[new Date(Date.UTC(y,m-1,d)).getUTCDay()];return `${weekday?w+', ':''}${d}-${months[m-1]}`;}
+/** Deterministic Tashkent timestamp for SSR and every browser locale. */
+export function uzDateTime(value: string) {
+  const date = new Date(value); date.setUTCHours(date.getUTCHours() + 5);
+  const pad = (part: number) => String(part).padStart(2, '0');
+  return `${date.getUTCDate()}-${months[date.getUTCMonth()]}, ${date.getUTCFullYear()}, ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`;
+}

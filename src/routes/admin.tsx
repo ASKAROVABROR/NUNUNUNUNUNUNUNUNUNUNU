@@ -19,6 +19,7 @@ import {
 import { toast } from 'sonner';
 import { approvePremium, getAdminDashboard, lockAdmin, unlockAdmin } from '@/lib/admin.functions';
 import { pageHead } from '@/lib/meta';
+import { uzDateTime } from '@/lib/nutrition';
 import { Logo } from '@/components/nutria/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -171,10 +172,7 @@ function AdminPage() {
                     <div>
                       <h3>{request.contact}</h3>
                       <time dateTime={request.created_at}>
-                        {new Intl.DateTimeFormat('uz-UZ', {
-                          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
-                          timeZone: 'Asia/Tashkent',
-                        }).format(new Date(request.created_at))}
+                        {uzDateTime(request.created_at)}
                       </time>
                     </div>
                   </div>

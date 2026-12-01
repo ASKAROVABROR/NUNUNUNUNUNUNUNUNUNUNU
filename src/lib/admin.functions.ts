@@ -10,7 +10,8 @@ function openAdminSession(secret: string) {
     password: secret,
     name: 'nutria-admin',
     maxAge: 60 * 60 * 8,
-    cookie: { httpOnly: true, secure: true, sameSite: 'lax', path: '/' },
+    // The editor preview is embedded cross-site; Secure + None keeps the admin session available there.
+    cookie: { httpOnly: true, secure: true, sameSite: 'none', path: '/' },
   });
 }
 
