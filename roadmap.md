@@ -11,3 +11,10 @@
 - [x] Add PIN-protected /admin premium approvals
 - [x] Reproduce and fix admin PIN sign-in in the preview
 - [x] Run a fresh-user end-to-end check of tracker features and admin approval
+- [x] Collect and store user names during signup and onboarding
+- [x] Show personalized exercise tasks when today exceeds the calorie goal
+- [x] Test name capture and exercise recommendations end-to-end
+- [x] Verify responsive layouts and manifest-based PWA behavior across all screens
+- [ ] Ask clarifying quantity questions for ambiguous text analysis
+- [ ] Warn about unusually large single-person meal quantities
+- [ ] Publish Nutria with PIN-based Premium approvals and send the live URL

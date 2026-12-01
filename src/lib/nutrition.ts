@@ -2,7 +2,7 @@ import { z } from 'zod';
 export const PREMIUM_PRICE = 19999;
 export const analysisLimit = (plan: string) => plan === 'premium' ? 10 : 3;
 export const dayKey = (date: Date | string = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tashkent', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(date));
-export const profileSchema = z.object({ gender: z.enum(['male','female']), age: z.coerce.number().int().min(14).max(100), height_cm: z.coerce.number().min(100).max(230), weight_kg: z.coerce.number().min(30).max(300), activity: z.coerce.number().refine(n => [1.2,1.375,1.55,1.725,1.9].includes(n)), goal: z.enum(['lose','maintain','gain']), daily_kcal_target: z.coerce.number().int().min(1).max(10000), onboarded: z.boolean() });
+export const profileSchema = z.object({ full_name: z.string().trim().max(80), gender: z.enum(['male','female']), age: z.coerce.number().int().min(14).max(100), height_cm: z.coerce.number().min(100).max(230), weight_kg: z.coerce.number().min(30).max(300), activity: z.coerce.number().refine(n => [1.2,1.375,1.55,1.725,1.9].includes(n)), goal: z.enum(['lose','maintain','gain']), daily_kcal_target: z.coerce.number().int().min(1).max(10000), onboarded: z.boolean() });
 export type GoalData = z.infer<typeof profileSchema>;
 export function calculateTarget(p: Pick<GoalData,'gender'|'weight_kg'|'height_cm'|'age'|'activity'|'goal'>) {
   const bmr = 10*p.weight_kg + 6.25*p.height_cm - 5*p.age + (p.gender === 'male' ? 5 : -161);

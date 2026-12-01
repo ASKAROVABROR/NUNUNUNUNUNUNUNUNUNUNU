@@ -35,4 +35,5 @@ use the editor.
 - Enforce daily analysis quotas atomically in PostgreSQL using Asia/Tashkent dates; refund failed AI calls only through a service-only database function so clients cannot mint attempts.
 - Keep plan fields excluded from owner update grants; manual plan changes are privileged operations in Lovable Cloud, with payment integration deferred.
 - Keep the /admin PIN and encrypted session in server-only secrets, and revalidate the session before every privileged read or approval so client state cannot grant admin access.
+- Calculate excess-calorie exercise tasks deterministically from profile weight and standard MET values; keep these estimates instant and do not consume AI analysis quota.
 - Keep installation manifest-only without an app-shell service worker; this supports phone home screens without stale preview caches.

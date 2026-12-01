@@ -133,6 +133,7 @@ export type Database = {
           activity: number
           age: number
           daily_kcal_target: number
+          full_name: string
           gender: string
           goal: string
           height_cm: number
@@ -145,6 +146,7 @@ export type Database = {
           activity?: number
           age?: number
           daily_kcal_target?: number
+          full_name?: string
           gender?: string
           goal?: string
           height_cm?: number
@@ -157,6 +159,7 @@ export type Database = {
           activity?: number
           age?: number
           daily_kcal_target?: number
+          full_name?: string
           gender?: string
           goal?: string
           height_cm?: number
