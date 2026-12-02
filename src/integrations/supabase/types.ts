@@ -20,6 +20,7 @@ export type Database = {
           day: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day: string
@@ -33,6 +34,48 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "analysis_usage_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      exercise_sessions: {
+        Row: {
+          day: string
+          elapsed_seconds: number
+          goal_seconds: number
+          kcal_per_second: number
+          kind: string
+          running_since: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          elapsed_seconds?: number
+          goal_seconds: number
+          kcal_per_second: number
+          kind: string
+          running_since?: string | null
+          status: string
+          user_id: string
+        }
+        Update: {
+          day?: string
+          elapsed_seconds?: number
+          goal_seconds?: number
+          kcal_per_second?: number
+          kind?: string
+          running_since?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exercise_sessions_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -54,6 +97,7 @@ export type Database = {
           source: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           carbs_g?: number
           created_at?: string
@@ -90,21 +134,43 @@ export type Database = {
           },
         ]
       }
+      payment_settings: {
+        Row: {
+          destination: string
+          id: boolean
+          recipient: string
+        }
+        ComputedFields: never
+        Insert: {
+          destination?: string
+          id?: boolean
+          recipient?: string
+        }
+        Update: {
+          destination?: string
+          id?: boolean
+          recipient?: string
+        }
+        Relationships: []
+      }
       premium_requests: {
         Row: {
           contact: string
           created_at: string
           id: string
           message: string
+          receipt_path: string | null
           reviewed_at: string | null
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contact: string
           created_at?: string
           id?: string
           message?: string
+          receipt_path?: string | null
           reviewed_at?: string | null
           status?: string
           user_id: string
@@ -114,6 +180,7 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string
+          receipt_path?: string | null
           reviewed_at?: string | null
           status?: string
           user_id?: string
@@ -142,6 +209,7 @@ export type Database = {
           user_id: string
           weight_kg: number
         }
+        ComputedFields: never
         Insert: {
           activity?: number
           age?: number
@@ -179,7 +247,26 @@ export type Database = {
         Args: { _request_id: string }
         Returns: undefined
       }
-      consume_analysis: { Args: never; Returns: number }
+      consume_analysis: { Args: Record<PropertyKey, never>; Returns: number }
+      exercise_action: {
+        Args: { _action: string; _kind?: string }
+        Returns: {
+          day: string
+          elapsed_seconds: number
+          goal_seconds: number
+          kcal_per_second: number
+          kind: string
+          running_since: string | null
+          status: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "exercise_sessions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       refund_analysis: { Args: { _user_id: string }; Returns: undefined }
     }
     Enums: {

@@ -1,0 +1,8 @@
+import { Plus, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import type { Portion } from '@/lib/portions';
+import { t } from '@/i18n/uz';
+export function PortionFields({value,onChange,disabled}:{value:Portion[];onChange:(v:Portion[])=>void;disabled:boolean}){
+ return <fieldset className="portion-fields" disabled={disabled}><legend>{t.portions.title}</legend>{value.map((p,i)=><div className="portion-row" key={i}><label>{t.portions.name}<Input value={p.name} maxLength={200} onChange={e=>onChange(value.map((v,n)=>n===i?{...v,name:e.target.value}:v))}/></label><label>{t.portions.quantity}<Input type="number" min="0.1" max="20000" step="0.1" value={p.quantity || ''} onChange={e=>onChange(value.map((v,n)=>n===i?{...v,quantity:Number(e.target.value)}:v))}/></label><label>{t.portions.unit}<select value={p.unit} onChange={e=>{const unit=e.target.value;if(unit==='g'||unit==='piece'||unit==='portion')onChange(value.map((v,n)=>n===i?{...v,unit}:v));}}>{Object.entries(t.portions.units).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>{value.length>1&&<Button type="button" variant="ghost" size="icon" aria-label={t.portions.remove} title={t.portions.remove} onClick={()=>onChange(value.filter((_,n)=>n!==i))}><Trash2/></Button>}</div>)}<Button type="button" variant="outline" size="sm" disabled={disabled||value.length>=20} onClick={()=>onChange([...value,{name:'',quantity:0,unit:'portion'}])}><Plus/>{t.portions.add}</Button><p className="muted-note">{t.portions.question}</p></fieldset>;
+}

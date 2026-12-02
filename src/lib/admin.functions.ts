@@ -65,7 +65,7 @@ export const getAdminDashboard = createServerFn({ method: 'GET' }).handler(async
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data, error } = await supabaseAdmin
     .from('premium_requests')
-    .select('id, user_id, contact, message, created_at, status, profiles!inner(plan)')
+    .select('id, user_id, contact, message, created_at, status, receipt_path, profiles!inner(plan)')
     .order('created_at', { ascending: false })
     .limit(100);
 
@@ -74,8 +74,11 @@ export const getAdminDashboard = createServerFn({ method: 'GET' }).handler(async
     throw new Error('Premium so‘rovlarini yuklab bo‘lmadi.');
   }
 
+  const settings = await supabaseAdmin.from('payment_settings').select('*').eq('id',true).single();
+  if(settings.error) throw new Error('To‘lov sozlamalari yuklanmadi.');
   return {
     unlocked: true as const,
+    settings: settings.data,
     requests: data.map(({ profiles, ...request }) => ({
       ...request,
       current_plan: profiles.plan,
@@ -100,3 +103,24 @@ export const approvePremium = createServerFn({ method: 'POST' })
     }
     return { ok: true as const };
   });
+
+export const savePaymentSettings = createServerFn({method:'POST'})
+ .inputValidator((input:unknown)=>z.object({destination:z.string().trim().max(100),recipient:z.string().trim().max(100)}).parse(input))
+ .handler(async({data})=>{
+  await requireAdmin(process.env['NUTRIA_ADMIN_SESSION_SECRET']);
+  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+  const result=await supabaseAdmin.from('payment_settings').update(data).eq('id',true);
+  if(result.error) throw new Error('To‘lov sozlamalari saqlanmadi.');
+  return {ok:true};
+ });
+export const getAdminReceipt = createServerFn({method:'POST'})
+ .inputValidator((input:unknown)=>z.object({requestId:z.string().uuid()}).parse(input))
+ .handler(async({data})=>{
+  await requireAdmin(process.env['NUTRIA_ADMIN_SESSION_SECRET']);
+  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+  const row=await supabaseAdmin.from('premium_requests').select('receipt_path').eq('id',data.requestId).single();
+  if(row.error || !row.data.receipt_path) throw new Error('Chek topilmadi.');
+  const receipt=await supabaseAdmin.storage.from('payment-receipts').download(row.data.receipt_path);
+  if(receipt.error || !receipt.data) throw new Error('Chek yuklanmadi.');
+  return {type:receipt.data.type,base64:Buffer.from(await receipt.data.arrayBuffer()).toString('base64')};
+ });

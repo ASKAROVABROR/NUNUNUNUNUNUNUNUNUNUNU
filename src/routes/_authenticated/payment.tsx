@@ -1,0 +1,21 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {useSuspenseQuery,useQueryClient} from '@tanstack/react-query';
+import {useServerFn} from '@tanstack/react-start';
+import {useState} from 'react';
+import {Upload,Check,Clock3,Receipt,LoaderCircle} from 'lucide-react';
+import {paymentOptions,submitReceipt} from '@/lib/premium.functions';
+import {trackerOptions} from '@/lib/nutria.functions';
+import {pageHead} from '@/lib/meta';
+import {PREMIUM_PRICE,uzDateTime} from '@/lib/nutrition';
+import {supabase} from '@/integrations/supabase/client';
+import {Shell} from '@/components/nutria/Shell';
+import {Button} from '@/components/ui/button';
+import {Input} from '@/components/ui/input';
+import {t} from '@/i18n/uz';
+export const Route=createFileRoute('/_authenticated/payment')({head:()=>pageHead(t.payment.title,t.payment.description),loader:async({context})=>{await Promise.all([context.queryClient.ensureQueryData(paymentOptions),context.queryClient.ensureQueryData(trackerOptions)]);},component:Payment});
+function Payment(){
+ const {data}=useSuspenseQuery(paymentOptions);const {data:tracker}=useSuspenseQuery(trackerOptions);const qc=useQueryClient();const send=useServerFn(submitReceipt);
+ const [contact,setContact]=useState('');const [message,setMessage]=useState('');const [file,setFile]=useState<File|null>(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [sent,setSent]=useState(false);
+ const configured=Boolean(data.settings.destination&&data.settings.recipient);
+ return <Shell><div className="page-title"><div><span className="eyebrow">NUTRIA PREMIUM</span><h1>{t.payment.title}<span className="brand-period">.</span></h1><p>{t.payment.description}</p></div><strong className="payment-price">{PREMIUM_PRICE.toLocaleString('uz-UZ')} so‘m / oy</strong></div><div className="payment-layout"><section className="payment-main">{configured?<dl className="payment-details"><dt>{t.payment.destination}</dt><dd>{data.settings.destination}</dd><dt>{t.payment.recipient}</dt><dd>{data.settings.recipient}</dd></dl>:<p className="error-message">{t.payment.setup}</p>}<form className="receipt-form" onSubmit={async e=>{e.preventDefault();if(!file||!configured)return;setBusy(true);setError('');let path:string|null=null;let submitted=false;try{path=`${tracker.profile.user_id}/${crypto.randomUUID()}.${file.type==='application/pdf'?'pdf':file.type.split('/')[1]}`;const r=await supabase.storage.from('payment-receipts').upload(path,file);if(r.error)throw r.error;await send({data:{contact,message,receipt_path:path}});submitted=true;setSent(true);setFile(null);await qc.invalidateQueries({queryKey:['nutria-payment']});}catch{if(path&&!submitted)await supabase.storage.from('payment-receipts').remove([path]);setError(t.error);}finally{setBusy(false);}}}><label>{t.payment.contact}<Input value={contact} onChange={e=>setContact(e.target.value)} required minLength={3} maxLength={200} disabled={busy}/></label><label>{t.payment.message}<Input value={message} onChange={e=>setMessage(e.target.value)} maxLength={1000} disabled={busy}/></label><label className="receipt-upload"><Receipt/>{t.payment.receipt}<input aria-label={t.payment.receipt} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled={busy} onChange={e=>{const f=e.target.files?.[0];setSent(false);if(!f)return;if(f.size>5*1024*1024||!['image/jpeg','image/png','image/webp','application/pdf'].includes(f.type)){setError(t.payment.invalid);setFile(null);return;}setError('');setFile(f);}}/><small>{t.payment.formats}</small></label>{file&&<p className="receipt-filename">{file.name}</p>}{error&&<p className="error-message" role="alert">{error}</p>}{sent&&<p className="success-message"><Check/>{t.payment.sent}</p>}<Button type="submit" size="lg" disabled={busy||!configured||!file}>{busy?<LoaderCircle className="spin"/>:<Upload/>}{busy?t.payment.sending:t.payment.submit}</Button><small>{t.payment.note}</small></form></section><aside className="payment-history"><h2>{t.payment.history}</h2>{data.requests.map(r=><article className="payment-request" key={r.id}>{r.status==='approved'?<Check/>:<Clock3/>}<div><strong>{r.status==='approved'?t.payment.approved:t.payment.pending}</strong><p>{uzDateTime(r.created_at)}</p></div></article>)}</aside></div></Shell>;
+}

@@ -18,3 +18,9 @@
 - [ ] Ask clarifying quantity questions for ambiguous text analysis
 - [ ] Warn about unusually large single-person meal quantities
 - [ ] Publish Nutria with PIN-based Premium approvals and send the live URL
+- [ ] Add private payment receipt submission and admin receipt review
+- [ ] Allow owner to configure payment destination and recipient from the admin panel
+- [ ] Include explicit dish name and consumed quantity in photo/text analysis
+- [ ] Add Premium AI portions advice within today's remaining calories
+- [ ] Add Premium exercise completion, persistent timer, pause and stop
+- [ ] Add top install button and verify mobile standalone admin flow
