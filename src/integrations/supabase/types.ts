@@ -238,6 +238,34 @@ export type Database = {
         }
         Relationships: []
       }
+      telegram_login_requests: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          poll_hash: string
+          status: string
+          telegram_user: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          poll_hash: string
+          status?: string
+          telegram_user?: Json | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          poll_hash?: string
+          status?: string
+          telegram_user?: Json | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

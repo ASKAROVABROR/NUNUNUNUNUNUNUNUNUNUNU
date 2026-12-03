@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Verify Telegram Mini App HMAC and freshness server-side; website bot sign-in requires explicit approval and an expiring one-use challenge with a separate hashed polling key, so unsigned Telegram IDs never grant access.
+- Provision Telegram-only auth accounts under a deterministic namespaced UUID with server-owned identity metadata and a random internal email; never merge email accounts by Telegram username or user-supplied data.
 - Keep localized interface strings behind the `src/i18n` boundary so another locale can be added without changing nutrition logic.
 - Use authenticated TanStack server functions for tracker data and AI calls; this keeps private records and model credentials out of public loaders.
 - Enforce daily analysis quotas atomically in PostgreSQL using Asia/Tashkent dates; refund failed AI calls only through a service-only database function so clients cannot mint attempts.

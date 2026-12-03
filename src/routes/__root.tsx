@@ -133,6 +133,14 @@ function RootComponent() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
+    // The launch payload is only used to choose the public entry page here;
+    // identity is verified by the server before any account/session is issued.
+    if (window.location.pathname !== '/telegram' &&
+        new URLSearchParams(window.location.hash.slice(1)).has('tgWebAppData')) {
+      void router.navigate({ to: '/telegram', replace: true, hash: window.location.hash.slice(1) });
+    }
+  }, [router]);
+  useEffect(() => {
     let active = true;
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (active) { setUser(session?.user ?? null); setLoading(false); }
