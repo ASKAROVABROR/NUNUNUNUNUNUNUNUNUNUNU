@@ -42,6 +42,12 @@ export const Route = createFileRoute('/api/public/telegram/webhook')({
             await telegramApi(token, 'sendMessage', { chat_id: message.chat.id, text: t.telegram.confirmText,
               reply_markup: { inline_keyboard: [[{ text: t.telegram.confirm, callback_data: `login:${id.data}` }]] } });
           } else await telegramApi(token, 'sendMessage', { chat_id: message.chat.id, text: t.telegram.invalidRequest });
+        } else if (message.text?.startsWith('/help')) {
+          await telegramApi(token, 'sendMessage', { chat_id: message.chat.id, text: t.telegram.help,
+            reply_markup: { inline_keyboard: [[{ text: t.telegram.launch, web_app: { url: 'https://nutriauzb.lovable.app/telegram' } }]] } });
+        } else if (message.text && !message.text.startsWith('/start')) {
+          await telegramApi(token, 'sendMessage', { chat_id: message.chat.id, text: t.telegram.reply,
+            reply_markup: { inline_keyboard: [[{ text: t.telegram.launch, web_app: { url: 'https://nutriauzb.lovable.app/telegram' } }]] } });
         } else if (message.text?.startsWith('/start')) {
           await telegramApi(token, 'sendMessage', { chat_id: message.chat.id, text: t.telegram.welcome,
             reply_markup: { inline_keyboard: [[{ text: t.telegram.launch, web_app: { url: 'https://nutriauzb.lovable.app/telegram' } }]] } });
