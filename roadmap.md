@@ -1,6 +1,6 @@
 # Nutria MVP
 - [ ] Add verified Telegram website sign-in and automatic Mini App sign-in
-- [ ] Configure the bot's Nutria launch button and verify Telegram authentication
+- [x] Configure the bot's Nutria launch button and verify Telegram authentication
 - [x] Uzbek landing page and design system
 - [x] Email auth and goal onboarding
 - [x] Secure photo/text AI analysis with daily limits
