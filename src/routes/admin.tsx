@@ -12,14 +12,17 @@ import {
   LockKeyhole,
   LogOut,
   MessageSquareText,
+  Receipt,
+  Save,
   ShieldCheck,
   Sparkles,
   UserRound,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { approvePremium, getAdminDashboard, lockAdmin, unlockAdmin } from '@/lib/admin.functions';
+import { approvePremium, getAdminDashboard, getAdminReceipt, lockAdmin, savePaymentSettings, unlockAdmin } from '@/lib/admin.functions';
 import { pageHead } from '@/lib/meta';
 import { uzDateTime } from '@/lib/nutrition';
+import { t } from '@/i18n/uz';
 import { Logo } from '@/components/nutria/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,10 +45,24 @@ function AdminPage() {
   const unlock = useServerFn(unlockAdmin);
   const lock = useServerFn(lockAdmin);
   const approve = useServerFn(approvePremium);
+  const saveSettings = useServerFn(savePaymentSettings);
+  const loadReceipt = useServerFn(getAdminReceipt);
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [destination, setDestination] = useState(data.unlocked ? data.settings.destination : '');
+  const [recipient, setRecipient] = useState(data.unlocked ? data.settings.recipient : '');
+  const [receipts, setReceipts] = useState<Record<string, { url: string; type: string }>>({});
+
+  async function viewReceipt(requestId: string) {
+    setBusyId(requestId);
+    try {
+      const receipt = await loadReceipt({ data: { requestId } });
+      setReceipts(current => ({ ...current, [requestId]: { type: receipt.type, url: `data:${receipt.type};base64,${receipt.base64}` } }));
+    } catch { toast.error('Chek yuklanmadi.'); }
+    finally { setBusyId(null); }
+  }
 
   async function submitPin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -147,6 +164,24 @@ function AdminPage() {
           </Button>
         </div>
 
+        <section className="admin-settings">
+          <h2>{t.payment.settings}</h2>
+          <form onSubmit={async event => {
+            event.preventDefault();
+            setBusy(true);
+            try {
+              await saveSettings({ data: { destination, recipient } });
+              toast.success(t.payment.saved);
+              await router.invalidate();
+            } catch { toast.error(t.error); }
+            finally { setBusy(false); }
+          }}>
+            <label>{t.payment.destination}<Input value={destination} maxLength={100} onChange={event => setDestination(event.target.value)} /></label>
+            <label>{t.payment.recipient}<Input value={recipient} maxLength={100} onChange={event => setRecipient(event.target.value)} /></label>
+            <Button variant="lime" disabled={busy}>{busy ? <LoaderCircle className="spin" /> : <Save />}{t.payment.save}</Button>
+          </form>
+        </section>
+
         <section className="admin-stats" aria-label="Premium statistikasi">
           <div><span className="admin-stat-icon"><Clock3 /></span><p>Kutilayotgan so‘rovlar</p><strong>{pending}</strong></div>
           <div><span className="admin-stat-icon lime"><BadgeCheck /></span><p>Tasdiqlangan so‘rovlar</p><strong>{approved}</strong></div>
@@ -178,6 +213,11 @@ function AdminPage() {
                   </div>
                   <div className="admin-request-message">
                     {request.message || 'Qo‘shimcha xabar qoldirilmagan'}
+                    {request.receipt_path && <div className="admin-receipt">
+                      {receipts[request.id] ? <>
+                        {receipts[request.id].type.startsWith('image/') ? <img src={receipts[request.id].url} alt="Foydalanuvchi yuborgan to‘lov cheki" /> : <a href={receipts[request.id].url} target="_blank" rel="noopener noreferrer">PDF chekni ochish</a>}
+                      </> : <Button variant="outline" disabled={busyId === request.id} onClick={() => void viewReceipt(request.id)}>{busyId === request.id ? <LoaderCircle className="spin" /> : <Receipt />}{t.payment.view}</Button>}
+                    </div>}
                   </div>
                   <div className="admin-request-actions">
                     <span className={request.current_plan === 'premium' ? 'admin-status approved' : 'admin-status'}>

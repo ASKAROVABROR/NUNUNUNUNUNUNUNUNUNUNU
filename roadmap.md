@@ -19,7 +19,7 @@
 - [x] Verify responsive layouts and manifest-based PWA behavior across all screens
 - [ ] Ask clarifying quantity questions for ambiguous text analysis
 - [ ] Warn about unusually large single-person meal quantities
-- [ ] Publish Nutria with PIN-based Premium approvals and send the live URL
+- [x] Publish Nutria with PIN-based Premium approvals and send the live URL
 - [ ] Add private payment receipt submission and admin receipt review
 - [ ] Allow owner to configure payment destination and recipient from the admin panel
 - [ ] Include explicit dish name and consumed quantity in photo/text analysis
@@ -29,4 +29,4 @@
 - [x] Protect payment destination settings behind authenticated server reads
 - [x] Set Telegram bot description and About text
 - [x] Add Telegram inline answers and prepare the existing Nutria logo for BotFather
-- [ ] Re-run security checks and publish the completed payment, AI, exercise and install features
+- [x] Re-run security checks and publish payment security and Telegram bot improvements
