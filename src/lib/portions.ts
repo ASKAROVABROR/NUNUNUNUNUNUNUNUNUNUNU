@@ -17,6 +17,7 @@ export function remainingCalories(target: number, eaten: number) { return Math.m
 export function fitAdvice(items: {name: string; portion_g: number; kcal: number}[], budget: number) {
   return items.filter(i => i.kcal > 0 && budget > 0).map(i => {
     const ratio = Math.min(1, budget / i.kcal);
-    return {name: i.name, portion_g: Math.floor(i.portion_g * ratio), kcal: Math.min(budget, Math.floor(i.kcal * ratio))};
+    // A tiny epsilon prevents exact ratios such as 111.00000000000001 from rounding down twice.
+    return {name: i.name, portion_g: Math.floor(i.portion_g * ratio + 1e-9), kcal: Math.min(budget, Math.floor(i.kcal * ratio + 1e-9))};
   }).filter(i => i.portion_g > 0);
 }

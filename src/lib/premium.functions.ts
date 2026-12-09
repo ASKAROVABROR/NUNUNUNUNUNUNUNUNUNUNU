@@ -8,8 +8,9 @@ import { refundOnAnalysisFailure } from './analysis';
 import { fitAdvice, remainingCalories } from './portions';
 
 export const getPaymentPage = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
  const [settings,requests]=await Promise.all([
-  context.supabase.from('payment_settings').select('destination,recipient').eq('id',true).single(),
+  supabaseAdmin.from('payment_settings').select('destination,recipient').eq('id',true).single(),
   context.supabase.from('premium_requests').select('id,created_at,status,receipt_path').eq('user_id',context.userId).order('created_at',{ascending:false}).limit(20),
  ]);
  if(settings.error || requests.error) throw new Error('To‘lov maʼlumotlari yuklanmadi.');
@@ -20,7 +21,8 @@ export const submitReceipt=createServerFn({method:'POST'}).middleware([requireSu
  .inputValidator((input:unknown)=>z.object({contact:z.string().trim().min(3).max(200),message:z.string().max(1000),receipt_path:z.string().min(1).max(300)}).parse(input))
  .handler(async({data,context})=>{
   if(!data.receipt_path.startsWith(context.userId+'/')) throw new Error('Noto‘g‘ri chek.');
-  const settings=await context.supabase.from('payment_settings').select('destination,recipient').eq('id',true).single();
+  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+  const settings=await supabaseAdmin.from('payment_settings').select('destination,recipient').eq('id',true).single();
   if(settings.error || !settings.data.destination || !settings.data.recipient) throw new Error('To‘lov hali sozlanmagan.');
   const receipt=await context.supabase.storage.from('payment-receipts').download(data.receipt_path);
   if(receipt.error || !receipt.data || receipt.data.size>5*1024*1024 || !['image/jpeg','image/png','image/webp','application/pdf'].includes(receipt.data.type)) throw new Error('Chek yuklanmadi.');

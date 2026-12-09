@@ -26,3 +26,7 @@
 - [ ] Add Premium AI portions advice within today's remaining calories
 - [ ] Add Premium exercise completion, persistent timer, pause and stop
 - [ ] Add top install button and verify mobile standalone admin flow
+- [x] Protect payment destination settings behind authenticated server reads
+- [x] Set Telegram bot description and About text
+- [x] Add Telegram inline answers and prepare the existing Nutria logo for BotFather
+- [ ] Re-run security checks and publish the completed payment, AI, exercise and install features
