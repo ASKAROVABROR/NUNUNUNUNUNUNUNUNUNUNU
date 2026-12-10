@@ -214,9 +214,9 @@ function AdminPage() {
                   <div className="admin-request-message">
                     {request.message || 'Qo‘shimcha xabar qoldirilmagan'}
                     {request.receipt_path && <div className="admin-receipt">
-                      {receipts[request.id] ? <>
-                        {receipts[request.id].type.startsWith('image/') ? <img src={receipts[request.id].url} alt="Foydalanuvchi yuborgan to‘lov cheki" /> : <a href={receipts[request.id].url} target="_blank" rel="noopener noreferrer">PDF chekni ochish</a>}
-                      </> : <Button variant="outline" disabled={busyId === request.id} onClick={() => void viewReceipt(request.id)}>{busyId === request.id ? <LoaderCircle className="spin" /> : <Receipt />}{t.payment.view}</Button>}
+                      {(() => { const r = receipts[request.id]; return r ? <>
+                        {r.type.startsWith('image/') ? <img src={r.url} alt="Foydalanuvchi yuborgan to‘lov cheki" /> : <a href={r.url} target="_blank" rel="noopener noreferrer">PDF chekni ochish</a>}
+                      </> : <Button variant="outline" disabled={busyId === request.id} onClick={() => void viewReceipt(request.id)}>{busyId === request.id ? <LoaderCircle className="spin" /> : <Receipt />}{t.payment.view}</Button>; })()}
                     </div>}
                   </div>
                   <div className="admin-request-actions">
